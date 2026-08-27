@@ -1,0 +1,4 @@
+dados_limpos/
+backup_original/
+__pycache__/
+*.pyc
