@@ -22,7 +22,7 @@ Detalhe de cada achado — o número, o peso no problema e a ação recomendada 
 
 ## 📊 Dashboard: Visão Executiva (Página 1)
 
-![Dashboard Página 1 - KPIs e Análise por Área](docs/dashboard_pagina1.png)
+![Dashboard Página 1 - KPIs e Análise por Área](docs/dashboard_pagina2.png)
 
 ### O que você vê
 
@@ -54,7 +54,7 @@ Complementa a tabela: mostra **a proporção de cada área dentro do total de sa
 
 ## 📈 Dashboard: Série Temporal e Razões de Saída (Página 2)
 
-![Dashboard Página 2 - Turnover Histórico e Motivos](docs/dashboard_pagina2.png)
+![Dashboard Página 2 - Turnover Histórico e Motivos](docs/dashboard_pagina1.png)
 
 ### O que você vê
 
