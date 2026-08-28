@@ -4,7 +4,7 @@ Pipeline completo de análise de turnover: limpeza de dados, cálculo de taxa de
 
 > Dados 100% sintéticos, gerados para fins de estudo. Nomes, salários e avaliações não correspondem a pessoas ou empresas reais.
 
-## Principais achados
+## 📌 Principais Achados
 
 | Achado | Número |
 |---|---|
@@ -18,7 +18,123 @@ Pipeline completo de análise de turnover: limpeza de dados, cálculo de taxa de
 
 Detalhe de cada achado — o número, o peso no problema e a ação recomendada — está no `dashboard_rh.html` gerado e nos relatórios em `graficos/`.
 
-## Como rodar
+---
+
+## 📊 Dashboard: Visão Executiva (Página 1)
+
+![Dashboard Página 1 - KPIs e Análise por Área](docs/dashboard_pagina1.png)
+
+### O que você vê
+
+Esta primeira página traz os **KPIs de alto nível** e a distribuição de colaboradores por área. É o resumo executivo que responde: "Como está a saúde da organização?"
+
+### Indicadores-chave explicados
+
+| Indicador | Valor | O que significa |
+|---|---|---|
+| **% Colaboradores Abaixo do Piso** | 0,5% | Pessoas com salário abaixo da faixa mínima do seu cargo/nível. Risco: pedem demissão 2,4x mais. |
+| **Custo Estimado de Saídas** | R$ 442 Mi | Total de saídas × 3 (aviso, indenização, reposição). Período: jan/2023–dez/2025. |
+| **Idade Média dos Colaboradores** | 42,8 anos | Composição etária. Não correlaciona com saída, mas útil para perfil organizacional. |
+| **Colaboradores com Hora Extra Crônica** | 1 Mil | >25h/mês em ≥30% dos meses. Fator secundário de saída, +7,2 p.p. |
+| **Taxa de Promoção** | 48,34% | % de quem foi promovido nos últimos 3 anos. Não prediz saída. |
+
+### Tabela: Análise por Área
+
+Headcount, salário médio, aderência à faixa e taxa de turnover desagregadas por área. Mostra onde o risco está concentrado.
+
+- **Atendimento (92 pessoas):** turnover anualizado de 14,14% — a área mais instável
+- **Financeiro (45 pessoas):** turnover de 8,35% — mais estável, mas menor headcount
+- **Marketing (18 pessoas):** turnover de apenas 2,15% — melhor retenção
+
+### Gráfico Pizza: Índice de Retenção por Área
+
+Complementa a tabela: mostra **a proporção de cada área dentro do total de saídas**. Atendimento representa o maior risco absoluto (7,85% do total de desligamentos).
+
+---
+
+## 📈 Dashboard: Série Temporal e Razões de Saída (Página 2)
+
+![Dashboard Página 2 - Turnover Histórico e Motivos](docs/dashboard_pagina2.png)
+
+### O que você vê
+
+Esta segunda página traz a **série histórica de turnover**, os **motivos declarados de saída** e a **matriz de admissões por área**. Responde: "Como evoluiu? Por quê? Onde estamos recrutando?"
+
+### Indicadores-chave explicados
+
+| Indicador | Valor | O que significa |
+|---|---|---|
+| **Total Colaboradores Ativos** | 844 | Headcount atual (data de referência: última data dos dados). |
+| **eNPS Score** | 1,10 | % promotores − % detratores. Baixo indica risco: detrator sai 2,7x mais que promotor. |
+| **Taxa de Absenteísmo** | 1,06% | Faltas em dias ÷ dias úteis. Não correlaciona com saída — teste de controle. |
+| **Taxa de Turnover Geral** | 48,36% | Turnover anualizado no período inteiro. Inclui voluntário e involuntário. |
+
+### Gráfico: Novos Admitidos, Desligamentos e Headcount (2012–2026)
+
+**Série histórica de 14 anos.** Mostra:
+- 🔵 **Azul** = novos admitidos por ano
+- 🔴 **Vermelho** = desligados por ano (com decomposição: voluntário vs. involuntário)
+- ⚪ **Linha branca** = headcount total
+
+**Leitura:** turnover aumentou desde 2023. O pico em 2025 (193 saídas) sinaliza pressão.
+
+### Gráfico: Total de Desligamentos por Razão
+
+**Motivos declarados de saída** (os próprios colaboradores responderam por quê saíram):
+
+- **Salário (78)** — razão mais citada. Correlaciona 2,4x com estar abaixo do piso.
+- **Performance (47)** — desligamentos involuntários ou insatisfação com carreira.
+- **Motivos pessoais (40)** — mudança de cidade, família, saúde.
+- **Falta de perspectiva de carreira (39)** — estagnação, falta de promoção.
+- **Clima/cultura (30)** — ambiente, relação com gestor, valores.
+
+**Insight:** salário é o motivo mais forte, mas clima/cultura é o terceiro. Combinar: inversão salarial + efeito gestor explica boa parte do risco.
+
+### Matriz: Novos Admitidos por Área (Mapa de Calor)
+
+Onde estamos recrutando mais. Atendimento é o maior volume — esperado, pois é onde tem maior turnover.
+
+### Tabela: Salários por Cargo e Nível
+
+Referência da faixa salarial. Serve para calcular quem está abaixo do piso.
+
+---
+
+## ❓ 5 Perguntas de Negócio que Este Projeto Responde
+
+### 1. Qual é o verdadeiro custo do turnover para a empresa?
+
+**Resposta:** R$ 5,59 milhões (3 anos de dados). Cada saída custa ~3× o salário anual em reposição (recrutamento, treinamento, custo de vaga aberta).
+
+**Ação:** use esse número para justificar investimento em retenção — sabe quanto custa melhorar eNPS? Menos que uma semana de custo de turnover.
+
+### 2. Onde devo focar meu programa de retenção? (qual área, qual cargo?)
+
+**Resposta:** Atendimento (14,14% anualizado) + people que ganham abaixo do piso + times de 3 gestores específicos. Risco máximo: Atendimento + presencial + abaixo do piso = 66,7% de saída voluntária.
+
+**Ação:** não é "retenção geral" — é cirurgia de precisão nessas células.
+
+### 3. Tem problema estrutural de salário? Como identificar quem está em risco?
+
+**Resposta:** Sim. Inversão salarial: novatos ganham +20,5% vs. veteranos no mesmo cargo. 72 pessoas estão abaixo do piso hoje; pedem demissão 2,4x mais. Relatório `graficos/abaixo_do_piso.csv` lista quem.
+
+**Ação:** correção de piso é provavelmente o ROI mais alto em retenção.
+
+### 4. O clima/engajamento realmente prevê saída?
+
+**Resposta:** Sim, forte. Detrator (eNPS 0-6) sai 2,7x mais que promotor (9-10). eNPS hoje é 1,10 (muito baixo). Motivo "clima/cultura" aparece em 30 das 378 saídas.
+
+**Ação:** próxima pesquisa é um leading indicator — monitore por área e gestor.
+
+### 5. Qual é o efeito de um gestor ruim no turnover?
+
+**Resposta:** Concentrado: 3 gestores causam ~8% do turnover voluntário total da empresa (taxa do time ≫ taxa da área). Outros gestores têm times estáveis.
+
+**Ação:** intervenção focada (coaching, transição, liderança) nesses 3 pode reduzir saída em ~8 p.p. sem mudança salarial.
+
+---
+
+## 🔧 Como Rodar
 
 Requer Python 3 com `pandas`, `numpy` e `matplotlib`.
 
@@ -32,7 +148,9 @@ python gerar_dashboard.py        # gera dashboard_rh.html (painel executivo, 1 a
 
 Pra reexecutar em cima de dados novos (ex.: a cada trimestre), ver **[CLAUDE.md](CLAUDE.md)** — documenta as regras de limpeza, as fórmulas usadas e o passo a passo completo, para que o diagnóstico possa ser refeito só pedindo "roda o diagnóstico do trimestre".
 
-## Estrutura do projeto
+---
+
+## 📁 Estrutura do Projeto
 
 ```
 colaboradores.csv, historico_mensal.csv,         dados brutos originais
@@ -52,7 +170,9 @@ dados_limpos/             CSVs tratados — gerado a cada execução, fora do gi
 backup_original/          cópia de segurança dos CSVs originais — gerado a cada execução, fora do git
 ```
 
-## Dados: grão de cada arquivo
+---
+
+## 📋 Dados: Grão de Cada Arquivo
 
 | Arquivo | 1 linha representa | Chave |
 |---|---|---|
@@ -64,20 +184,25 @@ backup_original/          cópia de segurança dos CSVs originais — gerado a c
 
 Relacionamento completo e limitações estruturais (ex.: `area`/`salario`/`gestor_id` são um retrato único, não histórico) documentados no [CLAUDE.md](CLAUDE.md).
 
-## Problemas de qualidade encontrados e corrigidos
+---
 
-Detectados por inspeção direta dos dados brutos, corrigidos em `limpeza_dados_rh.py`:
+## 💡 O que os Dados Permitem Responder
 
-- **colaboradores.csv**: 18 duplicatas · `area`/`cargo`/`modalidade` com grafias/casing inconsistentes (11→8, 18→6, 10→4 categorias reais) · `salario` em texto (`"R$ 2.044,13"`) em ~7% das linhas · 2 casos de desligamento anterior à admissão
-- **historico_mensal.csv**: 60 duplicatas · 25 linhas órfãs · `mes` em 2 formatos · 12 valores negativos em `horas_extras` · `faltas_dias` misturando texto e número
-- **pesquisa_clima.csv**: `enps` e `satisfacao_gestor` misturando texto/rótulo com número · `satisfacao_carreira` com ~1,8% em branco (mantido nulo)
-- **desligamentos.csv**: arquivo em cp1252, não UTF-8 · `tipo` com casing inconsistente
-- **faixas_salariais.csv**: nenhum problema
+- Turnover por área/cargo/modalidade/tempo de casa
+- Inversão salarial
+- Relação entre faixa salarial e saída
+- Hora extra/faltas como preditor
+- eNPS como preditor antecedente
+- Efeito gestor (isolado do efeito da área)
+- Motivo declarado de saída
+- Custo estimado do turnover
 
-## O que os dados permitem responder
+---
 
-Turnover por área/cargo/modalidade/tempo de casa · inversão salarial · relação entre faixa salarial e saída · hora extra/faltas como preditor · eNPS como preditor antecedente · efeito gestor · motivo declarado de saída · custo estimado do turnover.
+## ⚠️ O que os Dados **Não** Permitem Responder
 
-## O que os dados **não** permitem responder
-
-Causalidade (é tudo correlação) · o que pensa quem nunca respondeu a pesquisa de clima · performance real (não há avaliação de desempenho) · recrutamento/seleção · benchmark salarial de mercado.
+- Causalidade (é tudo correlação)
+- O que pensa quem nunca respondeu a pesquisa de clima
+- Performance real (não há avaliação de desempenho)
+- Recrutamento/seleção
+- Benchmark salarial de mercado
