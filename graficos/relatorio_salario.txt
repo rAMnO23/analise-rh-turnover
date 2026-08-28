@@ -1,0 +1,22 @@
+Inversao salarial (novos <1,5 ano x veteranos >4 anos, mesmo cargo/nivel):
+       cargo  nivel  n_novos  salario_medio_novos  n_veteranos  salario_medio_veteranos  diferenca_%
+Especialista  Unico       11              13834.1           26                  11065.1         25.0
+    Analista Junior       46               4477.8           33                   3632.4         23.3
+    Analista  Pleno       52               6371.7           51                   5199.2         22.6
+  Assistente Junior       54               2808.9           43                   2322.4         21.0
+ Coordenador  Unico       16              16112.4           32                  13389.9         20.3
+  Assistente  Pleno       21               3427.5           43                   2904.0         18.0
+    Analista Senior       36               8946.7           63                   7594.5         17.8
+  Estagiario  Unico       16               2067.2           22                   1755.2         17.8
+     Gerente  Unico       10              24399.4           12                  21158.7         15.3
+
+9 de 9 grupos com novos ganhando mais.
+Diferenca media ponderada: +20.6%
+
+Pessoas ativas abaixo do piso: 72
+
+Abaixo do piso x pedido de demissao:
+                   grupo  n_pessoas  pediram_demissao  taxa_%
+          Abaixo do piso        198                96    48.5
+Dentro ou acima da faixa       1014               204    20.1
+Razao: 2.4x

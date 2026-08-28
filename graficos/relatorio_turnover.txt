@@ -1,0 +1,29 @@
+Headcount medio do periodo: 723 pessoas
+Total de saidas no periodo: 378 (300 voluntarias + 78 involuntarias)
+Taxa acumulada nos 3 anos:  52.3%
+Taxa media anual:           17.4%
+Tendencia mensal: -0.004 p.p./mes -> estavel
+
+Por ano:
+ ano  headcount_medio  voluntario  involuntario  total  taxa_vol_%  taxa_invol_%  taxa_total_%
+2023            651.4          89            23    112        13.7           3.5          17.2
+2024            722.8         105            27    132        14.5           3.7          18.3
+2025            795.7         106            28    134        13.3           3.5          16.8
+
+Por area:
+       area  headcount_medio  voluntario  involuntario  total  pct_do_total_saidas  taxa_vol_%_anual  taxa_invol_%_anual  taxa_total_%_anual
+Atendimento            176.0         134            36    170                 45.0              25.4                 6.8                32.2
+  Logistica             64.9          27             9     36                  9.5              13.9                 4.6                18.5
+ Financeiro             41.3          17             3     20                  5.3              13.7                 2.4                16.1
+         RH             29.8          12             1     13                  3.4              13.4                 1.1                14.6
+  Operacoes            156.8          45            16     61                 16.1               9.6                 3.4                13.0
+ Tecnologia             91.6          28             6     34                  9.0              10.2                 2.2                12.4
+  Comercial            123.3          33             6     39                 10.3               8.9                 1.6                10.5
+  Marketing             39.6           4             1      5                  1.3               3.4                 0.8                 4.2
+
+Por modalidade:
+ modalidade  headcount_medio  voluntario  involuntario  total  pct_do_total_saidas  taxa_vol_%_anual  taxa_invol_%_anual  taxa_total_%_anual
+ Presencial            366.3         174            41    215                 56.9              15.8                 3.7                19.6
+    Hibrido            272.2         103            27    130                 34.4              12.6                 3.3                15.9
+     Remoto             70.6          22             7     29                  7.7              10.4                 3.3                13.7
+Home Office             14.2           1             3      4                  1.1               2.4                 7.1                 9.4

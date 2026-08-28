@@ -1,0 +1,153 @@
+==========================================================================================
+1) EFEITO GESTOR -- ajustado pela area do gestor (equipes com 8+ pessoas)
+==========================================================================================
+gestor_id             gestor  n   area_moda  taxa_vol  media_area  delta_vs_area
+     G011      Debora Santos 29 Atendimento      82.8        38.4           44.3
+     G015   Beatriz Ferreira 28   Operacoes      39.3        19.1           20.2
+     G008   Felipe Rodrigues 29 Atendimento      55.2        38.4           16.7
+     G023     Bruno Ferreira 32   Comercial      31.2        17.7           13.5
+     G040 Henrique Rodrigues 25          RH      40.0        27.3           12.7
+     G036      Juliana Souza 29  Financeiro      34.5        25.4            9.1
+     G014        Tiago Gomes 36   Operacoes      27.8        19.1            8.7
+     G029       Joao Moreira 25  Tecnologia      28.0        19.3            8.7
+     G032     Vitor Teixeira 32   Logistica      28.1        23.0            5.1
+     G002       Joao Ribeiro 21 Atendimento      42.9        38.4            4.4
+     G021   Gabriela Pereira 33   Comercial      21.2        17.7            3.5
+     G038    Tatiana Martins 31   Marketing       9.7         6.3            3.3
+     G006     Otavio Cardoso 37 Atendimento      40.5        38.4            2.1
+     G007   Isabela Teixeira 30 Atendimento      40.0        38.4            1.6
+     G024      Renato Araujo 33   Comercial      18.2        17.7            0.4
+     G027    Natalia Barbosa 36  Tecnologia      19.4        19.3            0.1
+     G035   Otavio Rodrigues 26   Logistica      23.1        23.0            0.1
+     G001      Igor Carvalho 24 Atendimento      37.5        38.4           -0.9
+     G017      Joao Oliveira 28   Operacoes      17.9        19.1           -1.2
+     G028       Igor Martins 39  Tecnologia      17.9        19.3           -1.4
+     G013   Isabela Carvalho 34   Operacoes      17.6        19.1           -1.4
+     G034       Karina Silva 29   Logistica      20.7        23.0           -2.3
+     G022  Otavio Nascimento 27   Comercial      14.8        17.7           -2.9
+     G039   Henrique Pereira 32   Marketing       3.1         6.3           -3.2
+     G030      Isabela Gomes 25  Tecnologia      16.0        19.3           -3.3
+     G020  Debora Nascimento 26   Operacoes      15.4        19.1           -3.7
+     G033   Henrique Ribeiro 26   Logistica      19.2        23.0           -3.8
+     G031     Karina Almeida 20  Tecnologia      15.0        19.3           -4.3
+     G025    Amanda Oliveira 34   Comercial      11.8        17.7           -6.0
+     G005    Natalia Martins 31 Atendimento      32.3        38.4           -6.2
+     G037      Karina Santos 38  Financeiro      18.4        25.4           -7.0
+     G018    Marcos Oliveira 36   Operacoes      11.1        19.1           -8.0
+     G010     Gustavo Santos 23 Atendimento      30.4        38.4           -8.0
+     G019    Natalia Cardoso 28   Operacoes      10.7        19.1           -8.4
+     G004    Rodrigo Moreira 37 Atendimento      29.7        38.4           -8.7
+     G016     Patricia Gomes 20   Operacoes      10.0        19.1           -9.1
+     G026    Thiago Teixeira 27   Comercial       7.4        17.7          -10.3
+     G012       Felipe Silva 32 Atendimento      25.0        38.4          -13.4
+     G003   Helena Rodrigues 36 Atendimento      25.0        38.4          -13.4
+     G041        Igor Araujo 19          RH      10.5        27.3          -16.7
+     G009        Ana Moreira 17 Atendimento      17.6        38.4          -20.8
+
+==========================================================================================
+2) eNPS (ultima resposta de cada pessoa) x saida voluntaria
+==========================================================================================
+cobertura: 1065 de 1212 colaboradores ja responderam pelo menos 1x
+                  n  taxa_vol
+cat_enps                     
+Detrator(0-6)   351      36.8
+Neutro(7-8)     395      17.2
+Promotor(9-10)  319      13.8
+
+satisfacao_salario media (ficou x pediu demissao):
+saiu_voluntario
+False    3.62
+True     3.33
+Name: satisfacao_salario, dtype: float64
+satisfacao_gestor media (ficou x pediu demissao):
+saiu_voluntario
+False    4.28
+True     3.99
+Name: satisfacao_gestor, dtype: float64
+
+==========================================================================================
+3) HORA EXTRA CRONICA (>25h em >=30% dos meses) x saida voluntaria
+==========================================================================================
+  cronicos: n=117 taxa_vol=31.6%
+  nao cronicos: n=1079 taxa_vol=24.4%
+
+faltas: media de faltas/mes (ficou x pediu demissao):
+saiu_voluntario
+False    0.4
+True     0.4
+Name: media_faltas, dtype: float64
+
+==========================================================================================
+4) QUANDO as pessoas saem -- tempo de casa na saida voluntaria
+==========================================================================================
+count    299.0
+mean      45.8
+std       35.6
+min        0.2
+25%       14.8
+50%       41.4
+75%       65.7
+max      150.2
+Name: meses_ate_sair, dtype: float64
+% que sai no primeiro ano: 21.3
+% que sai entre 1-2 anos: 13.3
+% que sai entre 2-4 anos: 22.7
+% que sai apos 4 anos: 42.3
+
+==========================================================================================
+5) ESTAGNACAO DE CARREIRA -- tempo desde ultima promocao (tenure > 2 anos)
+==========================================================================================
+saiu_voluntario
+False    43.6
+True     30.8
+Name: meses_desde_promocao, dtype: float64
+
+==========================================================================================
+6) RISCO COMPOSTO -- Atendimento + Presencial + abaixo do piso
+==========================================================================================
+  Atendimento + Presencial + abaixo do piso: n=51, taxa_saida_voluntaria=66.7%
+  Atendimento (geral): n=351, taxa_saida_voluntaria=38.2%
+  Resto da empresa: n=861, taxa_saida_voluntaria=19.3%
+  Abaixo do piso (geral): n=198, taxa_saida_voluntaria=48.5%
+
+==========================================================================================
+7) MOTIVO DECLARADO -- distribuicao entre quem pediu demissao
+==========================================================================================
+motivo
+Salário                             26.0
+Motivos pessoais                    13.3
+Falta de perspectiva de carreira    13.0
+Proposta de outra empresa           12.7
+Mudança de cidade                   10.0
+Relação com a gestão                10.0
+Clima / cultura                     10.0
+Carga de trabalho                    5.0
+Name: proportion, dtype: float64
+
+==========================================================================================
+8) TESTES SEM SINAL (candidatos a 'achado fraco/coincidencia')
+==========================================================================================
+idade media (ficou x pediu demissao):
+saiu_voluntario
+False    42.1
+True     41.7
+Name: idade, dtype: float64
+
+taxa de saida voluntaria por UF (n>=30):
+    size      mean
+uf                
+BA    63  0.285714
+CE   109  0.256881
+DF    65  0.323077
+MG   120  0.316667
+PE   107  0.168224
+PR    92  0.228261
+RJ   167  0.239521
+RS    98  0.234694
+SP   391  0.237852
+
+aviso_previo (Trabalhado x Indenizado) cruzado com tipo:
+aviso_previo  Indenizado  Trabalhado
+tipo                                
+Involuntario          31          47
+Voluntario           117         183

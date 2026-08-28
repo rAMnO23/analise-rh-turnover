@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Painel de Turnover — RH</title>
+<style>
+  :root{
+    --page:#F5F6F8; --surface:#FFFFFF; --ink:#1B2130; --ink-2:#5B6472; --muted:#98A1AF;
+    --rule:#E4E7EC; --rule-strong:#CBD1DA; --brand:#243B55;
+    --vol:#2A78D6; --vol-soft:#E3EEFA; --invol:#EB6834; --invol-soft:#FBE7DD;
+    --band:#DCE6F2; --box:#243B55; --bad:#B3261E; --bad-soft:#FBEAE8;
+    --shadow:0 1px 2px rgba(20,25,35,.04), 0 6px 20px -10px rgba(20,25,35,.12);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;background:var(--page);color:var(--ink);
+    font-family:"Segoe UI",Roboto,-apple-system,Arial,sans-serif;}
+  .mono{font-variant-numeric:tabular-nums;font-family:"Consolas","SFMono-Regular",monospace;}
+  .wrap{max-width:1180px;margin:0 auto;padding:32px 28px 64px;}
+
+  header{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:12px;
+    padding-bottom:20px;border-bottom:2px solid var(--brand);margin-bottom:28px;}
+  header h1{margin:0;font-size:1.55rem;font-weight:700;color:var(--brand);}
+  header .sub{color:var(--ink-2);font-size:.86rem;margin-top:4px;}
+  header .meta{text-align:right;color:var(--muted);font-size:.78rem;}
+
+  .kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-bottom:32px;}
+  @media(max-width:900px){.kpis{grid-template-columns:repeat(2,1fr);}}
+  .kpi{background:var(--surface);border:1px solid var(--rule);border-top:3px solid var(--brand);
+    border-radius:8px;padding:16px 16px 14px;box-shadow:var(--shadow);}
+  .kpi .v{font-size:1.55rem;font-weight:700;color:var(--ink);line-height:1.1;}
+  .kpi .v small{font-size:.9rem;font-weight:600;color:var(--ink-2);}
+  .kpi .l{font-size:.72rem;color:var(--muted);margin-top:6px;line-height:1.35;}
+
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:18px;}
+  @media(max-width:860px){.grid2{grid-template-columns:1fr;}}
+
+  .card{background:var(--surface);border:1px solid var(--rule);border-radius:10px;
+    padding:20px 22px 18px;box-shadow:var(--shadow);margin-bottom:18px;}
+  .card h2{margin:0 0 2px;font-size:1.02rem;font-weight:700;color:var(--ink);}
+  .card .cap{font-size:.78rem;color:var(--muted);margin-bottom:14px;}
+  .legend{display:flex;gap:16px;margin-bottom:10px;flex-wrap:wrap;}
+  .legend span{display:inline-flex;align-items:center;gap:6px;font-size:.76rem;color:var(--ink-2);}
+  .sw{width:10px;height:10px;border-radius:2px;display:inline-block;}
+
+  footer{margin-top:24px;padding-top:16px;border-top:1px solid var(--rule);
+    font-size:.76rem;color:var(--muted);}
+
+  svg{display:block;width:100%;height:auto;font-family:inherit;}
+  .axis-label{fill:var(--muted);font-size:10px;}
+  .grid-line{stroke:var(--rule);stroke-width:1;}
+  .value-label{fill:var(--ink-2);font-size:10.5px;}
+  .value-label.strong{fill:var(--ink);font-weight:600;}
+  .name-label{fill:var(--ink);font-size:11.5px;}
+  .tag-label{fill:var(--muted);font-size:9.5px;}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div>
+      <h1>Painel de Turnover</h1>
+      <div class="sub">Diagnóstico de retenção — jan/2023 a dez/2025</div>
+    </div>
+    <div class="meta">Gerado em <span id="meta-data"></span><br>Base: colaboradores, desligamentos, pesquisa de clima</div>
+  </header>
+
+  <div class="kpis" id="kpis"></div>
+
+  <div class="card">
+    <h2>Evolução mensal do turnover</h2>
+    <div class="cap">Saídas do mês ÷ headcount do mês, voluntário e involuntário empilhados</div>
+    <div class="legend">
+      <span><i class="sw" style="background:var(--vol)"></i>Voluntário</span>
+      <span><i class="sw" style="background:var(--invol)"></i>Involuntário</span>
+    </div>
+    <svg id="chart-mensal" viewBox="0 0 1100 260"></svg>
+  </div>
+
+  <div class="grid2">
+    <div class="card">
+      <h2>Turnover por área</h2>
+      <div class="cap">Taxa anualizada, voluntário + involuntário</div>
+      <div class="legend">
+        <span><i class="sw" style="background:var(--vol)"></i>Voluntário</span>
+        <span><i class="sw" style="background:var(--invol)"></i>Involuntário</span>
+      </div>
+      <svg id="chart-area" viewBox="0 0 520 300"></svg>
+    </div>
+    <div class="card">
+      <h2>Turnover por modalidade</h2>
+      <div class="cap">Taxa anualizada, voluntário + involuntário</div>
+      <div class="legend">
+        <span><i class="sw" style="background:var(--vol)"></i>Voluntário</span>
+        <span><i class="sw" style="background:var(--invol)"></i>Involuntário</span>
+      </div>
+      <svg id="chart-modalidade" viewBox="0 0 520 170"></svg>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Gestores com maior saída de time</h2>
+    <div class="cap">Top 10 por número absoluto de desligamentos no período (equipes com 5+ pessoas)</div>
+    <div class="legend">
+      <span><i class="sw" style="background:var(--vol)"></i>Voluntário</span>
+      <span><i class="sw" style="background:var(--invol)"></i>Involuntário</span>
+    </div>
+    <svg id="chart-gestores" viewBox="0 0 1100 320"></svg>
+  </div>
+
+  <div class="card">
+    <h2>Salário real x faixa do cargo</h2>
+    <div class="cap">Faixa de referência (min–max) contra a distribuição real dos salários ativos: caixa = 25º–75º percentil, linha = mediana, traço = mínimo/máximo</div>
+    <div class="legend">
+      <span><i class="sw" style="background:var(--band)"></i>Faixa de referência</span>
+      <span><i class="sw" style="background:var(--box)"></i>Distribuição real</span>
+      <span><i class="sw" style="background:var(--bad)"></i>Pessoas abaixo do piso</span>
+    </div>
+    <svg id="chart-salario" viewBox="0 0 1100 400"></svg>
+  </div>
+
+  <div class="card">
+    <h2>eNPS e desligamento</h2>
+    <div class="cap">Taxa de saída voluntária pela última resposta de clima de cada pessoa (88% da base já respondeu)</div>
+    <svg id="chart-enps" viewBox="0 0 700 180"></svg>
+  </div>
+
+  <footer>
+    Custo de reposição estimado em 3× o salário da pessoa desligada por posição reaberta. Dados sintéticos para fins de estudo. Achados de correlação, não de causalidade.
+  </footer>
+
+</div>
+
+<script id="dashboard-data" type="application/json">
+__DATA_JSON__
+</script>
+<script>
+const DATA = JSON.parse(document.getElementById('dashboard-data').textContent);
+
+function fmtMoney(v){
+  return 'R$ ' + Math.round(v).toLocaleString('pt-BR');
+}
+function fmtMoneyCompact(v){
+  if (v >= 1000000) return 'R$ ' + (v/1000000).toLocaleString('pt-BR',{maximumFractionDigits:2}) + ' mi';
+  return fmtMoney(v);
+}
+function fmtPct(v, d){ d = d===undefined?1:d; return v.toLocaleString('pt-BR',{minimumFractionDigits:d,maximumFractionDigits:d}) + '%'; }
+
+document.getElementById('meta-data').textContent = DATA.gerado_em;
+
+// ---------------------------------------------------------------- KPIs
+const kpi = DATA.kpi;
+const kpiDefs = [
+  {v: kpi.headcount_atual.toLocaleString('pt-BR'), l: 'Headcount ativo hoje'},
+  {v: fmtPct(kpi.turnover_periodo_pct), l: 'Turnover do período (média anual, ' + DATA.periodo + ')'},
+  {v: fmtPct(kpi.turnover_voluntario_pct), l: 'Turnover voluntário (média anual)'},
+  {v: fmtMoneyCompact(kpi.custo_estimado), l: 'Custo estimado das saídas (3× salário/reposição)'},
+  {v: (kpi.enps_geral>0? '+':'') + kpi.enps_geral, l: 'eNPS geral — % promotores − % detratores (onda ' + kpi.enps_onda + ')'},
+];
+document.getElementById('kpis').innerHTML = kpiDefs.map(function(k){
+  return '<div class="kpi"><div class="v">'+k.v+'</div><div class="l">'+k.l+'</div></div>';
+}).join('');
+
+// ---------------------------------------------------------------- helpers SVG
+const SVGNS = 'http://www.w3.org/2000/svg';
+function el(tag, attrs){
+  const e = document.createElementNS(SVGNS, tag);
+  for (const k in attrs) e.setAttribute(k, attrs[k]);
+  return e;
+}
+function niceMax(v){
+  if (v <= 0) return 1;
+  const mag = Math.pow(10, Math.floor(Math.log10(v)));
+  const n = v / mag;
+  let step;
+  if (n <= 1) step = 1; else if (n <= 2) step = 2; else if (n <= 5) step = 5; else step = 10;
+  return step * mag;
+}
+
+// ---------------------------------------------------------------- 1) evolucao mensal
+(function(){
+  const svg = document.getElementById('chart-mensal');
+  const W = 1100, H = 260, M = {top:10,right:10,bottom:32,left:36};
+  const iw = W - M.left - M.right, ih = H - M.top - M.bottom;
+  const s = DATA.serie_mensal;
+  const n = s.labels.length;
+  const totals = s.voluntario.map(function(v,i){ return v + s.involuntario[i]; });
+  const yMax = niceMax(Math.max.apply(null, totals) * 1.15);
+  const bw = iw / n;
+  const y = function(v){ return M.top + ih - (v/yMax)*ih; };
+
+  // gridlines
+  const steps = 5;
+  for (let i=0;i<=steps;i++){
+    const val = yMax*i/steps;
+    const yy = y(val);
+    svg.appendChild(el('line', {x1:M.left,x2:W-M.right,y1:yy,y2:yy,class:'grid-line'}));
+    const t = el('text', {x:M.left-6,y:yy+3,class:'axis-label','text-anchor':'end'});
+    t.textContent = val.toFixed(1)+'%';
+    svg.appendChild(t);
+  }
+
+  // bars
+  for (let i=0;i<n;i++){
+    const x = M.left + i*bw + bw*0.12;
+    const w = bw*0.76;
+    const vVol = s.voluntario[i], vInvol = s.involuntario[i];
+    svg.appendChild(el('rect',{x:x,y:y(vVol),width:w,height:(M.top+ih)-y(vVol),fill:'var(--vol)'}));
+    svg.appendChild(el('rect',{x:x,y:y(vVol+vInvol),width:w,height:y(vVol)-y(vVol+vInvol),fill:'var(--invol)'}));
+  }
+
+  // year separators + labels
+  const years = {};
+  s.labels.forEach(function(lab,i){ const yr = lab.slice(0,4); if(!(yr in years)) years[yr]=[]; years[yr].push(i); });
+  Object.keys(years).sort().forEach(function(yr, idx){
+    const idxs = years[yr];
+    if (idx>0){
+      const xline = M.left + idxs[0]*bw;
+      svg.appendChild(el('line',{x1:xline,x2:xline,y1:M.top,y2:M.top+ih,stroke:'var(--rule-strong)','stroke-width':1}));
+    }
+    const mid = M.left + (idxs[0]+idxs[idxs.length-1]+1)/2*bw;
+    const t = el('text',{x:mid,y:H-10,class:'axis-label','text-anchor':'middle'});
+    t.textContent = yr;
+    svg.appendChild(t);
+  });
+
+  svg.appendChild(el('line',{x1:M.left,x2:W-M.right,y1:M.top+ih,y2:M.top+ih,stroke:'var(--rule-strong)','stroke-width':1}));
+})();
+
+// ---------------------------------------------------------------- generic horizontal stacked bars
+function renderHStacked(svgId, items, opts){
+  const svg = document.getElementById(svgId);
+  const vb = svg.viewBox.baseVal;
+  const W = vb.width, H = vb.height;
+  const labelW = opts.labelW || 150;
+  const rightPad = 54;
+  const rowH = H / items.length;
+  const barH = Math.min(18, rowH*0.5);
+  const trackX = labelW;
+  const trackW = W - labelW - rightPad;
+  const maxVal = opts.maxVal || Math.max.apply(null, items.map(function(d){return d[opts.f1]+d[opts.f2];})) * 1.15;
+
+  items.forEach(function(d,i){
+    const cy = rowH*i + rowH/2;
+    const label = el('text',{x:0,y:cy-barH*0.15,class:'name-label'});
+    label.textContent = opts.label(d);
+    svg.appendChild(label);
+    if (opts.sublabel){
+      const sub = el('text',{x:0,y:cy+barH*0.95,class:'tag-label'});
+      sub.textContent = opts.sublabel(d);
+      svg.appendChild(sub);
+    }
+    const v1 = d[opts.f1], v2 = d[opts.f2];
+    const w1 = v1/maxVal*trackW, w2 = v2/maxVal*trackW;
+    const by = cy - barH/2;
+    svg.appendChild(el('rect',{x:trackX,y:by,width:Math.max(w1,0),height:barH,fill:'var(--vol)'}));
+    svg.appendChild(el('rect',{x:trackX+w1,y:by,width:Math.max(w2,0),height:barH,fill:'var(--invol)'}));
+    const t = el('text',{x:trackX+w1+w2+8,y:cy+4,class:'value-label strong'});
+    t.textContent = opts.valueText(d);
+    svg.appendChild(t);
+  });
+}
+
+renderHStacked('chart-area', DATA.por_area, {
+  f1:'taxa_vol', f2:'taxa_invol', labelW:110,
+  label: function(d){ return d.nome; },
+  valueText: function(d){ return fmtPct(d.taxa_vol+d.taxa_invol); },
+});
+
+renderHStacked('chart-modalidade', DATA.por_modalidade, {
+  f1:'taxa_vol', f2:'taxa_invol', labelW:110,
+  label: function(d){ return d.nome; },
+  valueText: function(d){ return fmtPct(d.taxa_vol+d.taxa_invol); },
+});
+
+renderHStacked('chart-gestores', DATA.ranking_gestores, {
+  f1:'vol', f2:'invol', labelW:190,
+  label: function(d){ return d.gestor; },
+  sublabel: function(d){ return d.area + ' · equipe de ' + d.n + ' · ' + fmtPct(d.taxa,1) + ' da equipe saiu'; },
+  valueText: function(d){ return d.total + ' saídas'; },
+});
+
+// ---------------------------------------------------------------- salario x faixa
+(function(){
+  const svg = document.getElementById('chart-salario');
+  const items = DATA.bandas_salariais;
+  const W = 1100, H = 400;
+  const labelW = 150, rightPad = 90, leftPad = labelW;
+  const rowH = H / items.length;
+  const trackW = W - leftPad - rightPad;
+
+  items.forEach(function(d,i){
+    const cy = rowH*i + rowH*0.55;
+    const domainMin = d.faixa_min*0.88, domainMax = d.faixa_max*1.08;
+    const x = function(v){ return leftPad + (v-domainMin)/(domainMax-domainMin)*trackW; };
+
+    const label = el('text',{x:0,y:cy-6,class:'name-label'});
+    label.textContent = d.grupo;
+    svg.appendChild(label);
+    const sub = el('text',{x:0,y:cy+10,class:'tag-label'});
+    sub.textContent = 'n=' + d.n + (d.abaixo_piso>0? '  ·  '+d.abaixo_piso+' abaixo do piso' : '');
+    svg.appendChild(sub);
+
+    // faixa band
+    svg.appendChild(el('rect',{x:x(d.faixa_min),y:cy-14,width:x(d.faixa_max)-x(d.faixa_min),height:28,fill:'var(--band)',rx:4}));
+    // faixa_media tick
+    svg.appendChild(el('line',{x1:x(d.faixa_media),x2:x(d.faixa_media),y1:cy-16,y2:cy+16,stroke:'var(--rule-strong)','stroke-width':1.5,'stroke-dasharray':'2,2'}));
+
+    // whiskers
+    svg.appendChild(el('line',{x1:x(d.sal_min),x2:x(d.sal_p25),y1:cy,y2:cy,stroke:'var(--box)','stroke-width':1.5}));
+    svg.appendChild(el('line',{x1:x(d.sal_p75),x2:x(d.sal_max),y1:cy,y2:cy,stroke:'var(--box)','stroke-width':1.5}));
+    svg.appendChild(el('line',{x1:x(d.sal_min),x2:x(d.sal_min),y1:cy-5,y2:cy+5,stroke:'var(--box)','stroke-width':1.5}));
+    svg.appendChild(el('line',{x1:x(d.sal_max),x2:x(d.sal_max),y1:cy-5,y2:cy+5,stroke:'var(--box)','stroke-width':1.5}));
+    // box p25-p75
+    svg.appendChild(el('rect',{x:x(d.sal_p25),y:cy-9,width:Math.max(x(d.sal_p75)-x(d.sal_p25),1),height:18,fill:'var(--box)',opacity:0.85,rx:2}));
+    // median
+    svg.appendChild(el('line',{x1:x(d.sal_mediana),x2:x(d.sal_mediana),y1:cy-9,y2:cy+9,stroke:'#fff','stroke-width':2}));
+    // abaixo do piso marker
+    if (d.abaixo_piso>0){
+      svg.appendChild(el('circle',{cx:x(d.sal_min),cy:cy,r:4.5,fill:'var(--bad)'}));
+    }
+
+    // axis ticks (min / media / max) as small labels below
+    [['faixa_min',d.faixa_min],['faixa_media',d.faixa_media],['faixa_max',d.faixa_max]].forEach(function(pair){
+      const t = el('text',{x:x(pair[1]),y:cy+26,class:'tag-label','text-anchor':'middle'});
+      t.textContent = 'R$'+Math.round(pair[1]/1000)+'k';
+      svg.appendChild(t);
+    });
+  });
+})();
+
+// ---------------------------------------------------------------- eNPS x saida
+(function(){
+  const svg = document.getElementById('chart-enps');
+  const items = DATA.enps_x_saida;
+  const W = 700, H = 180, M = {top:16,right:20,bottom:20,left:20};
+  const colW = (W-M.left-M.right)/items.length;
+  const maxVal = niceMax(Math.max.apply(null, items.map(function(d){return d.taxa;}))*1.25);
+  const barMaxH = H-M.top-M.bottom-28;
+  const shades = ['#7A9CC6','#3D6FAE','#243B55']; // sequencial claro->escuro (detrator=risco maior=mais escuro fica ao final)
+
+  items.forEach(function(d,i){
+    const cx = M.left + colW*i + colW/2;
+    const barH = d.taxa/maxVal*barMaxH;
+    const barW = 64;
+    const y0 = H-M.bottom-28;
+    svg.appendChild(el('rect',{x:cx-barW/2,y:y0-barH,width:barW,height:barH,fill:shades[i],rx:3}));
+    const vt = el('text',{x:cx,y:y0-barH-8,class:'value-label strong','text-anchor':'middle'});
+    vt.textContent = fmtPct(d.taxa);
+    svg.appendChild(vt);
+    const lt = el('text',{x:cx,y:y0+16,class:'name-label','text-anchor':'middle'});
+    lt.textContent = d.cat;
+    svg.appendChild(lt);
+    const nt = el('text',{x:cx,y:y0+30,class:'tag-label','text-anchor':'middle'});
+    nt.textContent = 'n='+d.n;
+    svg.appendChild(nt);
+  });
+})();
+</script>
+</body>
+</html>
